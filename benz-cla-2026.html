@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="벤츠 CLA 전기차 트림별 가격과 국고보조금, 지자체 보조금, 할인 금액을 반영한 실구매가 계산기">
+<title>2026 벤츠 CLA 전기차 실구매가 계산기</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px 12px;
+    background: #f6f7f8;
+    color: #171717;
+    font-family: "Malgun Gothic", Arial, sans-serif;
+}
+
+.container {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+
+h1 {
+    font-size: 24px;
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+select,
+input {
+    width: 100%;
+    height: 46px;
+    padding: 10px 16px;
+    border: 1px solid #d6d6d6;
+    border-radius: 25px;
+    background: #fff;
+    color: #222;
+    font-size: 15px;
+    outline: none;
+}
+
+select:focus,
+input:focus {
+    border-color: #007536;
+    box-shadow: 0 0 0 2px rgba(0,117,54,0.08);
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 14px;
+    margin-top: 20px;
+}
+
+.summary {
+    margin-top: 24px;
+    padding: 12px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    font-size: 15px;
+}
+
+.summary-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.green {
+    color: #007536;
+}
+
+.total-section {
+    padding: 24px 0 16px;
+}
+
+.total-label {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.total-price {
+    color: #007536;
+    font-size: 34px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+button,
+.link-button {
+    display: block;
+    width: 100%;
+    border: 1px solid #d5d5d5;
+    border-radius: 25px;
+    padding: 12px;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    background: #fff;
+    color: #222;
+    cursor: pointer;
+}
+
+button:hover,
+.link-button:hover {
+    background: #f0f6f2;
+    border-color: #007536;
+}
+
+.notice {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.8;
+    margin: 16px 0;
+}
+
+.warning {
+    color: #b45309;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.source-link {
+    margin-top: 10px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+    margin-top: 24px;
+    line-height: 1.8;
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    .container {
+        padding: 20px 16px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    select,
+    input {
+        font-size: 16px;
+        padding: 10px 12px;
+    }
+
+    label {
+        font-size: 12px;
+    }
+
+    .input-grid {
+        gap: 14px 10px;
+    }
+
+    .summary-row {
+        font-size: 13px;
+    }
+
+    .total-price {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<h1>벤츠 CLA 전기차 실구매가 계산기</h1>
+
+<div class="subtitle">
+    단위: 만 원 · 2026년 12월 1일 작성 자료 기준<br>
+    출시 발표 가격 및 공식 스토어 표시 가격
+</div>
+
+<label for="model">구매 트림 선택</label>
+
+<select id="model" onchange="calculate()">
+
+    <option value="5180">
+        CLA 200 Essential · 5,180만 원 (스토어)
+    </option>
+
+    <option value="5580">
+        CLA 200 Advanced · 5,580만 원 (출시가)
+    </option>
+
+    <option value="5780">
+        CLA 200 AMG Line · 5,780만 원 (스토어)
+    </option>
+
+    <option value="6260">
+        CLA 250+ · 6,260만 원 (스토어)
+    </option>
+
+    <option value="6770">
+        CLA 250+ AMG Line · 6,770만 원 (출시가)
+    </option>
+
+</select>
+
+<div class="input-grid">
+
+    <div>
+        <label for="government">국고보조금</label>
+        <input type="number"
+               id="government"
+               value="0"
+               min="0"
+               step="any"
+               inputmode="decimal"
+               oninput="calculate()">
+    </div>
+
+    <div>
+        <label for="local">지자체 보조금</label>
+        <input type="number"
+               id="local"
+               value="0"
+               min="0"
+               step="any"
+               inputmode="decimal"
+               oninput="calculate()">
+    </div>
+
+    <div>
+        <label for="discount">추가 구매 할인</label>
+        <input type="number"
+               id="discount"
+               value="0"
+               min="0"
+               step="any"
+               inputmode="decimal"
+               oninput="calculate()">
+    </div>
+
+    <div>
+        <label for="extra">취등록 비용 및 기타 비용</label>
+        <input type="number"
+               id="extra"
+               value="0"
+               min="0"
+               step="any"
+               inputmode="decimal"
+               oninput="calculate()">
+    </div>
+
+</div>
+
+<div class="summary" aria-live="polite">
+
+    <div class="summary-row">
+        <span>차량 기준 가격</span>
+        <strong id="basePrice">5,180만 원</strong>
+    </div>
+
+    <div class="summary-row">
+        <span>총 보조금 및 할인</span>
+        <strong class="green" id="totalDiscount">
+            0만 원
+        </strong>
+    </div>
+
+    <div class="summary-row">
+        <span>기타 구매 비용</span>
+        <strong id="extraPrice">0만 원</strong>
+    </div>
+
+</div>
+
+<div class="total-section" aria-live="polite">
+
+    <div class="total-label">
+        예상 총 구매 비용
+    </div>
+
+    <div class="total-price" id="finalPrice">
+        5,180만 원
+    </div>
+
+</div>
+
+<p class="warning" id="warning"></p>
+
+<button type="button" onclick="resetCalculator()">
+    초기화
+</button>
+
+<div class="notice">
+    ※ 모든 입력 금액은 만 원 단위입니다.<br>
+    ※ 보조금은 자동 조회되지 않습니다.<br>
+    ※ 국고보조금 및 지자체 보조금은 공식 확인 후 입력하세요.<br>
+    ※ 차량 가격은 출시 발표가와 스토어 표시가가 혼용되어 있습니다.<br>
+    ※ 실제 판매가격 및 할인은 구매 시점에 따라 달라질 수 있습니다.<br>
+    ※ 취득세, 등록비, 탁송료 등은 직접 입력해야 합니다.<br>
+    ※ 금융상품 이자 및 보험료는 포함하지 않습니다.<br>
+    ※ 입력한 정보는 별도로 수집하거나 저장하지 않습니다.
+</div>
+
+<a class="link-button"
+   href="https://ev.or.kr/"
+   target="_blank"
+   rel="noopener noreferrer">
+    전기차 공식 보조금 확인하기
+</a>
+
+<a class="link-button source-link"
+   href="https://www.mercedes-benz.co.kr/"
+   target="_blank"
+   rel="noopener noreferrer">
+    벤츠 공식 판매가격 확인하기
+</a>
+
+<div class="footer">
+    자동차경제연구소<br>
+    2026 벤츠 CLA 전기차 실구매가 계산기<br>
+    본 계산 결과는 구매 참고용입니다.
+</div>
+
+</main>
+
+<script>
+
+function getValue(id) {
+    const value = Number(
+        document.getElementById(id).value
+    );
+
+    return Number.isFinite(value)
+        ? Math.max(0, value)
+        : 0;
+}
+
+function formatMoney(value) {
+    return value.toLocaleString("ko-KR", {
+        maximumFractionDigits: 4
+    }) + "만 원";
+}
+
+function calculate() {
+
+    const model = getValue("model");
+    const government = getValue("government");
+    const local = getValue("local");
+    const discount = getValue("discount");
+    const extra = getValue("extra");
+
+    const totalDiscount =
+        government + local + discount;
+
+    const warning =
+        document.getElementById("warning");
+
+    document.getElementById("basePrice").textContent =
+        formatMoney(model);
+
+    document.getElementById("totalDiscount").textContent =
+        (totalDiscount > 0 ? "-" : "") +
+        formatMoney(totalDiscount);
+
+    document.getElementById("extraPrice").textContent =
+        (extra > 0 ? "+" : "") +
+        formatMoney(extra);
+
+    if (totalDiscount > model) {
+
+        warning.textContent =
+            "보조금과 할인 합계가 차량 가격을 초과합니다. 입력금액을 확인하세요.";
+
+        document.getElementById("finalPrice").textContent =
+            "입력금액 확인";
+
+        return;
+    }
+
+    const finalPrice =
+        model - totalDiscount + extra;
+
+    document.getElementById("finalPrice").textContent =
+        formatMoney(finalPrice);
+
+    warning.textContent = "";
+}
+
+function resetCalculator() {
+
+    document.getElementById("model").selectedIndex = 0;
+    document.getElementById("government").value = 0;
+    document.getElementById("local").value = 0;
+    document.getElementById("discount").value = 0;
+    document.getElementById("extra").value = 0;
+
+    calculate();
+}
+
+calculate();
+
+</script>
+
+</body>
+</html>
